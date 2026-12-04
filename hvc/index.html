@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HVC Localization: The Divided Map · Industry Judgment Report</title>
+<meta name="description" content="A ten-segment judgment on China's high-value medical consumables localization, based on 28 A-share and HK-listed companies: 5 actual substitution constraints, 1 structural split, 3 deeply substituted, 1 unconstrained.">
+<style>
+  :root{
+    --bg:#f7f7f3;--bg-2:#eef1eb;--surface:#ffffff;--surface-2:#f1f4ee;
+    --line:#dde3da;--line-soft:#e7ece3;
+    --ink:#1b211c;--ink-2:#3c433d;--muted:#68716a;--muted-2:#99a299;
+    --teal:#0b9672;--teal-soft:rgba(11,150,114,.10);
+    --amber:#b8771f;--amber-soft:rgba(184,119,31,.10);
+    --coral:#c5492f;--coral-soft:rgba(197,73,47,.10);
+    --ice:#3f6fb5;--ice-soft:rgba(63,111,181,.10);
+    --violet:#7a5fb8;--violet-soft:rgba(122,95,184,.10);
+    --font-display:"New York","Georgia","Songti SC","STSong","Times New Roman",serif;
+    --font-body:"PingFang SC","SF Pro Text",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",sans-serif;
+    --font-mono:"SF Mono","Menlo",ui-monospace,"SFMono-Regular","Monaco",monospace;
+    --maxw:1180px;--gutter:clamp(20px,4vw,48px);--radius:8px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;letter-spacing:0;overflow-x:hidden}
+  ::selection{background:var(--teal);color:#fff}
+  a{color:inherit;text-decoration:none}
+  .progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--teal),var(--amber));z-index:100;transition:width .12s linear}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:space-between;padding:0 var(--gutter);height:60px;background:rgba(247,247,243,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+  .nav .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:600;letter-spacing:.5px}
+  .nav .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px var(--teal-soft)}
+  .nav .brand span{color:var(--ink-2);font-size:14px}
+  .nav .links{display:flex;gap:22px}
+  .nav .links a{font-size:13px;color:var(--muted);transition:color .2s}
+  .nav .links a:hover{color:var(--ink)}
+  @media(max-width:820px){.nav .links{display:none}}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 72px;position:relative}
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(900px 520px at 78% -8%,rgba(11,150,114,.12),transparent 60%),radial-gradient(700px 500px at 8% 108%,rgba(184,119,31,.08),transparent 60%)}
+  .hero .grid-bg{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 0%,transparent 70%)}
+  .hero .inner{position:relative;z-index:2}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);border:1px solid var(--line);border-radius:999px;padding:7px 15px;background:rgba(11,150,114,.06)}
+  .eyebrow .sep{width:14px;height:1px;background:var(--teal)}
+  .hero h1{font-family:var(--font-display);font-weight:700;font-size:clamp(40px,7vw,88px);line-height:1.08;margin:34px 0 26px;letter-spacing:-.5px}
+  .hero h1 .accent{color:var(--amber)}
+  .standfirst{max-width:700px;font-size:clamp(16px,1.6vw,19px);color:var(--ink-2);line-height:1.8}
+  .standfirst b{color:var(--ink);font-weight:600}
+  .standfirst em{font-style:normal;color:var(--teal)}
+  .hero .meta{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+  .hero .meta span{display:inline-flex;align-items:center;gap:8px}
+  .hero .meta span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--muted-2)}
+  .scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-family:var(--font-mono);font-size:11px;letter-spacing:2px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:8px}
+  .scroll-cue .line{width:1px;height:36px;background:linear-gradient(var(--teal),transparent);animation:drop 1.8s ease-in-out infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(0);transform-origin:bottom}}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:56px}
+  .stat{background:var(--surface);padding:28px 26px}
+  .stat .num{font-family:var(--font-mono);font-size:clamp(28px,3.4vw,44px);font-weight:600;line-height:1;letter-spacing:-1px}
+  .stat .num small{font-size:.5em;color:var(--muted);font-weight:400;letter-spacing:0}
+  .stat .label{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.5}
+  .stat .label b{color:var(--ink-2);font-weight:600}
+  .tone-teal{color:var(--teal)}.tone-amber{color:var(--amber)}.tone-coral{color:var(--coral)}.tone-ice{color:var(--ice)}
+  @media(max-width:820px){.stats{grid-template-columns:1fr 1fr}}
+  .sec{padding:110px 0}
+  .sec.alt{background:var(--bg-2)}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+  .sec-no{font-family:var(--font-mono);font-size:13px;color:var(--amber);letter-spacing:3px}
+  .sec-title{font-family:var(--font-display);font-weight:700;font-size:clamp(28px,4.4vw,48px);line-height:1.15;letter-spacing:-.5px;margin-top:8px}
+  .sec-head .right{text-align:right;font-family:var(--font-mono);font-size:11px;color:var(--muted-2);letter-spacing:1px}
+  @media(max-width:820px){.sec-head .right{display:none}}
+  .insight{border-left:3px solid var(--teal);background:linear-gradient(90deg,var(--teal-soft),transparent 70%);padding:22px 26px;border-radius:0 var(--radius) var(--radius) 0;margin:40px 0}
+  .insight .kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:2px;color:var(--teal);text-transform:uppercase}
+  .insight p{margin-top:8px;font-size:18px;line-height:1.7;color:var(--ink);font-weight:500}
+  .insight p em{font-style:normal;color:var(--amber);font-weight:700}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  @media(max-width:860px){.cols{grid-template-columns:1fr;gap:36px}}
+  .chart-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .chart-card .cap{font-family:var(--font-mono);font-size:11px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+  .chart-card .ttl{font-size:17px;font-weight:600;color:var(--ink);margin-bottom:20px}
+  .bars{display:flex;flex-direction:column;gap:14px}
+  .bar-row{display:grid;grid-template-columns:120px 1fr 96px;align-items:center;gap:14px}
+  @media(max-width:640px){.bar-row{grid-template-columns:90px 1fr 66px;gap:10px}}
+  .bar-label{font-size:13px;color:var(--ink-2);text-align:right;white-space:nowrap}
+  .bar-track{height:22px;background:var(--surface-2);border-radius:3px;position:relative;overflow:hidden}
+  .bar-fill{height:100%;border-radius:3px}
+  .bar-fill.teal{background:linear-gradient(90deg,rgba(11,150,114,.35),var(--teal))}
+  .bar-fill.amber{background:linear-gradient(90deg,rgba(184,119,31,.35),var(--amber))}
+  .bar-fill.coral{background:linear-gradient(90deg,rgba(197,73,47,.35),var(--coral))}
+  .bar-fill.ice{background:linear-gradient(90deg,rgba(63,111,181,.3),var(--ice))}
+  .bar-fill.violet{background:linear-gradient(90deg,rgba(122,95,184,.3),var(--violet))}
+  .bar-fill.muted{background:linear-gradient(90deg,#c6cdc4,#909a90)}
+  .bar-val{font-family:var(--font-mono);font-size:13px;color:var(--ink);text-align:left}
+  .bar-val small{color:var(--muted)}
+  .tbl{width:100%;border-collapse:collapse;font-size:13px}
+  .tbl th{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.5px;color:var(--muted);text-transform:uppercase;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  .tbl td{padding:11px 10px;border-bottom:1px solid var(--line-soft);color:var(--ink-2)}
+  .tbl td.num,.tbl th.num{text-align:right;font-family:var(--font-mono)}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl td b{color:var(--ink);font-weight:600}
+  /* constraint spectrum */
+  .spectrum{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  @media(max-width:900px){.spectrum{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.spectrum{grid-template-columns:1fr}}
+  .zone{background:var(--surface);padding:0;display:flex;flex-direction:column}
+  .zone .zh{padding:18px 20px 14px;border-bottom:1px solid var(--line-soft)}
+  .zone .zh .n{font-family:var(--font-mono);font-size:11px;letter-spacing:1px}
+  .zone .zh h3{font-family:var(--font-display);font-size:17px;font-weight:700;margin-top:4px;line-height:1.3}
+  .zone .zh p{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+  .zone .chips{padding:14px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .chip{border:1px solid var(--line);border-radius:6px;padding:9px 11px;background:var(--surface-2)}
+  .chip .c-name{font-size:13.5px;font-weight:600;color:var(--ink)}
+  .chip .c-num{font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-top:3px}
+  .zone.coral .zh{border-top:3px solid var(--coral)}
+  .zone.coral .n{color:var(--coral)}
+  .zone.amber .zh{border-top:3px solid var(--amber)}
+  .zone.amber .n{color:var(--amber)}
+  .zone.teal .zh{border-top:3px solid var(--teal)}
+  .zone.teal .n{color:var(--teal)}
+  .zone.gray .zh{border-top:3px solid var(--muted-2)}
+  .zone.gray .n{color:var(--muted)}
+  /* segment cards */
+  .seg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:1020px){.seg-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.seg-grid{grid-template-columns:1fr}}
+  .seg-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .25s,border-color .25s}
+  .seg-card:hover{transform:translateY(-4px);border-color:#3a443e}
+  .seg-card .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .seg-name{font-family:var(--font-display);font-weight:700;font-size:19px;color:var(--ink)}
+  .seg-tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.5px;padding:4px 9px;border-radius:4px;white-space:nowrap}
+  .tag-coral{background:var(--coral-soft);color:var(--coral)}
+  .tag-amber{background:var(--amber-soft);color:var(--amber)}
+  .tag-teal{background:var(--teal-soft);color:var(--teal)}
+  .tag-gray{background:rgba(139,149,142,.14);color:var(--muted)}
+  .seg-card .metric{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line-soft);padding-top:10px}
+  .seg-card .metric .k{font-size:11px;color:var(--muted);letter-spacing:.5px}
+  .seg-card .metric .val{font-family:var(--font-mono);font-size:14px;color:var(--ink);font-weight:600}
+  .seg-card .metric .val small{font-size:11px;color:var(--muted);font-weight:400}
+  .seg-card .judge{font-size:13px;color:var(--ink-2);line-height:1.65;margin-top:auto}
+  .seg-card .judge b{color:var(--ink)}
+  /* layer strip */
+  .layers{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  @media(max-width:820px){.layers{grid-template-columns:1fr}}
+  .layer{background:var(--surface);padding:28px}
+  .layer .step{font-family:var(--font-mono);font-size:11px;letter-spacing:2px;color:var(--amber)}
+  .layer h3{font-family:var(--font-display);font-weight:700;font-size:20px;margin:12px 0 10px}
+  .layer p{font-size:13px;color:var(--muted);line-height:1.7}
+  /* decision list */
+  .decision-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+  .decision-item{display:flex;gap:18px;padding:22px 26px;border-bottom:1px solid var(--line-soft);align-items:flex-start}
+  .decision-item:last-child{border-bottom:none}
+  .decision-item .idx{font-family:var(--font-mono);font-size:12px;color:var(--amber);flex-shrink:0;padding-top:2px}
+  .decision-item h4{font-size:15px;font-weight:700;color:var(--ink)}
+  .decision-item p{font-size:13.5px;color:var(--ink-2);line-height:1.7;margin-top:4px}
+  .method-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media(max-width:700px){.method-grid{grid-template-columns:1fr}}
+  .method{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .method .ic{font-family:var(--font-mono);font-size:12px;color:var(--teal);letter-spacing:1px}
+  .method h4{font-size:15px;font-weight:700;margin:8px 0 6px}
+  .method p{font-size:13px;color:var(--muted);line-height:1.7}
+  .limits{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+  .limit{display:flex;gap:16px;padding:20px 24px;border-bottom:1px solid var(--line-soft);align-items:flex-start}
+  .limit:last-child{border-bottom:none}
+  .limit .idx{font-family:var(--font-mono);font-size:12px;color:var(--amber);flex-shrink:0;padding-top:2px}
+  .limit p{font-size:14px;color:var(--ink-2);line-height:1.7}
+  .limit p b{color:var(--ink)}
+  footer{border-top:1px solid var(--line);padding:60px 0 80px;background:var(--bg-2)}
+  footer .fine{font-size:12px;color:var(--muted);line-height:1.9;max-width:820px}
+  footer .brand-line{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+  footer .brand-line .b{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:600}
+  footer .brand-line .b .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+  footer .brand-line .stamp{font-family:var(--font-mono);font-size:11px;letter-spacing:1px;color:var(--muted)}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}
+  .reveal.d2{transition-delay:.16s}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<nav class="nav">
+  <div class="brand"><span class="dot"></span><span>HVC · Localization Judgment</span></div>
+  <div class="links">
+    <a href="#summary">Key Findings</a>
+    <a href="#landscape">Divided Map</a>
+    <a href="#deepdive">Segment by Segment</a>
+    <a href="#structure">Structure</a>
+    <a href="#decisions">Implications</a>
+    <a href="#method">Methodology</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="grid-bg"></div>
+  <div class="wrap inner">
+    <span class="eyebrow">Industry Judgment Report · High-Value Consumables <span class="sep"></span> 2026</span>
+    <h1>Localization in HVC<br><span class="accent">has already split</span></h1>
+    <p class="standfirst">
+      A ten-segment judgment built on <b>28 A-share and HK-listed HVC companies</b>. Localization is not one block:
+      <em>5 segments remain in deep water, 1 is half-substituted, 3 are deeply substituted, 1 is not yet a constraint</em>.
+    </p>
+    <div class="meta">
+      <span>Sample: 28 core listed companies</span>
+      <span>Scope: 10 segments</span>
+      <span>Baseline: 2026 interim + 2025 annual reports</span>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="num">28</div><div class="label"><b>core sample</b>, covering orthopedics, cardiovascular, neuro-intervention, ophthalmology, dental and more</div></div>
+      <div class="stat"><div class="num tone-coral">5<small> segments</small></div><div class="label"><b>Actual substitution constraints</b>: EP, neuro-intervention, peripheral, ophthalmology, dental</div></div>
+      <div class="stat"><div class="num tone-amber">1<small> segment</small></div><div class="label"><b>Structural split</b>: cardiovascular &mdash; stents substituted, high-end still imported</div></div>
+      <div class="stat"><div class="num tone-teal">3<small> segments</small></div><div class="label"><b>Deeply substituted</b>: orthopedics, blood purification, GI</div></div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>SCROLL</span><span class="line"></span></div>
+</header>
+
+<!-- SUMMARY -->
+<section class="sec" id="summary">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-no">EXECUTIVE SUMMARY</div>
+        <h2 class="sec-title">Read this first: HVC is not one chokepoint &mdash; it is a divided map</h2>
+      </div>
+      <div class="right">Conclusion first &middot; evidence after</div>
+    </div>
+
+    <div class="insight reveal">
+      <div class="kicker">In one sentence</div>
+      <p>Localization in HVC has already <em>split</em>: EP, neuro-intervention, peripheral, ophthalmology and dental remain in deep water; cardiovascular is half-substituted; orthopedics, blood purification and GI have been deeply substituted by procurement; neurosurgery is not yet a constraint.</p>
+    </div>
+
+    <div class="cols">
+      <div class="reveal">
+        <div class="chart-card">
+          <div class="cap">Ten segments &middot; constraint distribution</div>
+          <div class="ttl">Ten segments, four fates</div>
+          <div class="bars">
+            <div class="bar-row"><div class="bar-label">Actual substitution</div><div class="bar-track"><div class="bar-fill coral" style="width:100%"></div></div><div class="bar-val">5 <small>segments</small></div></div>
+            <div class="bar-row"><div class="bar-label">Structural split</div><div class="bar-track"><div class="bar-fill amber" style="width:20%"></div></div><div class="bar-val">1 <small>segment</small></div></div>
+            <div class="bar-row"><div class="bar-label">Deeply substituted</div><div class="bar-track"><div class="bar-fill teal" style="width:60%"></div></div><div class="bar-val">3 <small>segments</small></div></div>
+            <div class="bar-row"><div class="bar-label">Not yet a constraint</div><div class="bar-track"><div class="bar-fill muted" style="width:20%"></div></div><div class="bar-val">1 <small>segment</small></div></div>
+          </div>
+          <p style="margin-top:16px;font-size:12px;color:var(--muted);line-height:1.7">The judgment is not about how many players exist, but whether local share, import dependence and technical barriers all hold at once.</p>
+        </div>
+      </div>
+      <div class="reveal d1">
+        <div class="chart-card">
+          <div class="cap">Three core findings</div>
+          <div class="ttl">The split is closer to the truth than the word &ldquo;chokepoint&rdquo;</div>
+          <div class="decision-list" style="border:none">
+            <div class="decision-item" style="padding:14px 0">
+              <div class="idx" style="color:var(--coral)">01</div>
+              <div><h4>5 segments remain &ldquo;real constraints&rdquo;</h4><p>EP local share under 10%, peripheral ~15%, dental implants under 10% &mdash; high-end products remain import-led.</p></div>
+            </div>
+            <div class="decision-item" style="padding:14px 0">
+              <div class="idx" style="color:var(--teal)">02</div>
+              <div><h4>3 segments have been deeply substituted by procurement</h4><p>Orthopedic trauma 90%+, blood perfusion devices locally led, GI clips 81.3% &mdash; structural constraints do not hold.</p></div>
+            </div>
+            <div class="decision-item" style="padding:14px 0;border-bottom:none">
+              <div class="idx" style="color:var(--amber)">03</div>
+              <div><h4>2 segments are &ldquo;half-substituted / not yet constrained&rdquo;</h4><p>Cardiovascular stents are substituted, valves still imported; neurosurgery has few players, but dural patches are already 90% local.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 01 why -->
+<section class="sec alt" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-no">01 · PURPOSE &amp; VALUE</div><h2 class="sec-title">Research question and value</h2></div>
+    </div>
+    <div class="cols">
+      <div class="reveal">
+        <p style="font-size:16px;color:var(--ink-2);line-height:1.85">
+          High-value consumables are the <b style="color:var(--ink)">deep water</b> of medical-device localization. Procurement rounds for coronary stents and orthopedic joints have already reshaped competition &mdash; but &ldquo;localization&rdquo; is not one whole; different segments sit at completely different stages.
+        </p>
+        <p style="font-size:16px;color:var(--ink-2);line-height:1.85;margin-top:18px">
+          This report measures <b style="color:var(--teal)">10 segments</b> on the same ruler: which remain in deep water, which are already substituted, and which merely &ldquo;look like chokepoints.&rdquo; The more specific the conclusion, the more usable the judgment.
+        </p>
+      </div>
+      <div class="reveal d1">
+        <div class="chart-card">
+          <div class="cap">Scope discipline &middot; held throughout</div>
+          <div class="ttl">What this report measures, and what it does not</div>
+          <div class="limits" style="border:none;background:transparent">
+            <div class="limit" style="padding:10px 0"><div class="idx">Does</div><p><b>Listed-company structure and segment judgment</b> &mdash; a quantifiable, reproducible structural fact.</p></div>
+            <div class="limit" style="padding:10px 0"><div class="idx">Does not</div><p><b>Market share and localization rate</b> &mdash; local-share figures are public-report estimates, not precise statistics.</p></div>
+            <div class="limit" style="padding:10px 0"><div class="idx">Boundary</div><p>Conclusions hold for the <b>listed sample</b>; unlisted innovators and spin-offs are outside the core sample.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 02 landscape -->
+<section class="sec" id="landscape">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-no">02 · THE DIVIDED MAP</div><h2 class="sec-title">The divided map: ten segments, four fates</h2></div>
+      <div class="right">Harder constraints, left</div>
+    </div>
+    <p class="reveal" style="max-width:820px;color:var(--ink-2);font-size:16px;line-height:1.85;margin-bottom:36px">
+      Lined up by &ldquo;constraint hardness,&rdquo; the picture is immediate: EP, neuro-intervention, peripheral, ophthalmology and dental are still constrained; orthopedics, blood purification and GI are already substituted; cardiovascular is half-substituted; neurosurgery is not yet a constraint.
+    </p>
+
+    <div class="spectrum reveal">
+      <div class="zone coral">
+        <div class="zh"><div class="n">HARD CONSTRAINT · 5</div><h3>Actual substitution constraint</h3><p>Low local share, high-end import-led, long substitution cycle</p></div>
+        <div class="chips">
+          <div class="chip"><div class="c-name">Electrophysiology</div><div class="c-num">local &lt;10% · foreign ~90%+</div></div>
+          <div class="chip"><div class="c-name">Neuro-intervention</div><div class="c-num">local ~26% · imported ~80%</div></div>
+          <div class="chip"><div class="c-name">Peripheral vascular</div><div class="c-num">local ~15% · imported ~85%</div></div>
+          <div class="chip"><div class="c-name">Ophthalmology</div><div class="c-num">IOL local ~23%</div></div>
+          <div class="chip"><div class="c-name">Dental</div><div class="c-num">implants local &lt;10%</div></div>
+        </div>
+      </div>
+      <div class="zone amber">
+        <div class="zh"><div class="n">STRUCTURAL · 1</div><h3>Structural split</h3><p>One segment, two fates: mature vs. high-end</p></div>
+        <div class="chips">
+          <div class="chip"><div class="c-name">Cardiovascular</div><div class="c-num">stents local ~80% · valves/pacemakers imported</div></div>
+        </div>
+      </div>
+      <div class="zone teal">
+        <div class="zh"><div class="n">SUBSTITUTED · 3</div><h3>Deeply substituted</h3><p>Procurement-driven, local players now lead</p></div>
+        <div class="chips">
+          <div class="chip"><div class="c-name">Orthopedics</div><div class="c-num">trauma 90%+ · joints 73.2%</div></div>
+          <div class="chip"><div class="c-name">Blood purification</div><div class="c-num">perfusion devices locally led · Jafron 40%+</div></div>
+          <div class="chip"><div class="c-name">GI intervention</div><div class="c-num">clips local 81.3%</div></div>
+        </div>
+      </div>
+      <div class="zone gray">
+        <div class="zh"><div class="n">NOT YET · 1</div><h3>Not yet a constraint</h3><p>Few players, but the evidence does not support &ldquo;chokepoint&rdquo;</p></div>
+        <div class="chips">
+          <div class="chip"><div class="c-name">Neurosurgery</div><div class="c-num">dural patches 90%+ · high-end materials substituting</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight reveal">
+      <div class="kicker">Why this map matters</div>
+      <p>&ldquo;HVC is a chokepoint&rdquo; is a loose impression. Unpacked, <em>half is still deep water, half is already past it</em> &mdash; conflating the two misreads both risk and opportunity.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03 deep dive -->
+<section class="sec alt" id="deepdive">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-no">03 · SEGMENT-BY-SEGMENT</div><h2 class="sec-title">Ten segments, one by one</h2></div>
+      <div class="right">Share &middot; dependence &middot; verdict</div>
+    </div>
+
+    <div class="seg-grid reveal">
+      <div class="seg-card">
+        <div class="top"><span class="seg-name">Electrophysiology</span><span class="seg-tag tag-coral">Actual constraint</span></div>
+        <div class="metric"><span class="k">Local share</span><span class="val">&lt;10%</span></div>
+        <div class="metric"><span class="k">Foreign total</span><span class="val">~90%+</span></div>
+        <div class="metric"><span class="k">Core barrier</span><span class="val">3D mapping <small>· pressure catheters</small></span></div>
+        <div class="judge"><b>Verdict</b>: J&amp;J, Abbott, Medtronic and Boston Scientific hold ~90%+ combined; high-end AF 3D mapping and pressure catheters stay foreign-led, with a long substitution cycle.</div>
+      </div>
+      <div class="seg-card">
+        <div class="top"><span class="seg-name">Neuro-intervention</span><span class="seg-tag tag-coral">Actual constraint</span></div>
+        <div class="metric"><span class="k">Local share</span><span class="val">~26%</span></div>
+        <div class="metric"><span class="k">Imported share</span><span class="val">~80%</span></div>
+        <div class="metric"><span class="k">Starting point</span><span class="val">~7% in 2020</span></div>
+        <div class="judge"><b>Verdict</b>: flow diverters and coils carry high technical barriers and remain foreign-led; local share rose from 7% to 26% but is still below half.</div>
+      </div>
+      <div class="seg-card">
+        <div class="top"><span class="seg-name">Peripheral vascular</span><span class="seg-tag tag-coral">Actual constraint</span></div>
+        <div class="metric"><span class="k">Local share</span><span class="val">~15%</span></div>
+        <div class="metric"><span class="k">Imported share</span><span class="val">~85%</span></div>
+        <div class="metric"><span class="k">Core barrier</span><span class="val">graft materials <small>· small-vessel stents</small></span></div>
+        <div class="judge"><b>Verdict</b>: medical polymer graft materials for small-vessel covered stents still depend on imports; overall import dependence is clear.</div>
+      </div>
+      <div class="seg-card">
+        <div class="top"><span class="seg-name">Ophthalmology</span><span class="seg-tag tag-coral">Actual constraint</span></div>
+        <div class="metric"><span class="k">IOL local share</span><span class="val">~23%</span></div>
+        <div class="metric"><span class="k">Monofocal local</span><span class="val">~32%</span></div>
+        <div class="metric"><span class="k">High-end</span><span class="val">multifocal/EDOF <small>all imported</small></span></div>
+        <div class="judge"><b>Verdict</b>: overall local share ~23%, but multifocal and EDOF high-end products are import-dominated and procurement winners are all imported &mdash; the constraint is in high-end, not overall.</div>
+      </div>
+      <div class="seg-card">
+        <div class="top"><span class="seg-name">Dental</span><span class="seg-tag tag-coral">Actual constraint</span></div>
+        <div class="metric"><span class="k">Local implants</span><span class="val">&lt;10%</span></div>
+        <div class="metric"><span class="k">Top-6 import brands</span><span class="val">~90%+</span></div>
+        <div class="metric"><span class="k">CR5</span><span class="val">69.94%</span></div>
+        <div class="judge"><b>Verdict</b>: Osstem, Dentium, Straumann and Nobel Biocare lead; local implant share is below 10%.</div>
+      </div>
+      <div class="seg-card">
+        <div class="top"><span class="seg-name">Cardiovascular</span><span class="seg-tag tag-amber">Structural split</span></div>
+        <div class="metric"><span class="k">Coronary stents local</span><span class="val">~80% <small>some 95%</small></span></div>
+        <div class="metric"><span class="k">Overall local</span><span class="val">~50&ndash;60%</span></div>
+        <div class="metric"><span class="k">High-end imported</span><span class="val">valves <small>· pacemakers · catheters</small></span></div>
+        <div class="judge"><b>Verdict</b>: stents are already a red ocean and substituted; high-end valves, pacemakers and guidewires/catheters still clearly depend on imports &mdash; one segment, two logics.</div>
+      </div>
+      <div class="seg-card">
+        <div class="top"><span class="seg-name">Orthopedics</span><span class="seg-tag tag-teal">Deeply substituted</span></div>
+        <div class="metric"><span class="k">Trauma local</span><span class="val">90%+</span></div>
+        <div class="metric"><span class="k">Joint local volume</span><span class="val">73.2%</span></div>
+        <div class="metric"><span class="k">Spine local</span><span class="val">~76%</span></div>
+        <div class="judge"><b>Verdict</b>: multiple national and alliance procurement rounds have driven deep localization; structural constraints do not hold.</div>
+      </div>
+      <div class="seg-card">
+        <div class="top"><span class="seg-name">Blood purification</span><span class="seg-tag tag-teal">Deeply substituted</span></div>
+        <div class="metric"><span class="k">Blood perfusion</span><span class="val">locally led</span></div>
+        <div class="metric"><span class="k">Jafron share</span><span class="val">40%+</span></div>
+        <div class="metric"><span class="k">Dialysis equipment</span><span class="val">accelerating</span></div>
+        <div class="judge"><b>Verdict</b>: local players lead, Fresenius and other foreign players are retreating; structural constraints do not hold.</div>
+      </div>
+      <div class="seg-card">
+        <div class="top"><span class="seg-name">GI intervention</span><span class="seg-tag tag-teal">Deeply substituted</span></div>
+        <div class="metric"><span class="k">Clips local</span><span class="val">81.3%</span></div>
+        <div class="metric"><span class="k">Snare/injection</span><span class="val">mostly local</span></div>
+        <div class="metric"><span class="k">Peripheral high-end</span><span class="val">biliary/ERCP <small>still imported</small></span></div>
+        <div class="judge"><b>Verdict</b>: overall GI consumables are locally led; biliary/ERCP edge cases still import, but this does not constitute an overall substitution constraint.</div>
+      </div>
+      <div class="seg-card">
+        <div class="top"><span class="seg-name">Neurosurgery</span><span class="seg-tag tag-gray">Not a constraint</span></div>
+        <div class="metric"><span class="k">Dural patches local</span><span class="val">90%+</span></div>
+        <div class="metric"><span class="k">Hemostatic gauze/glue</span><span class="val">early substitution</span></div>
+        <div class="metric"><span class="k">Core sample players</span><span class="val">1</span></div>
+        <div class="judge"><b>Verdict</b>: dural patches are already highly localized &mdash; a counter-example of &ldquo;few players but substituted&rdquo;; hemostatic gauze/glue remain early, and the evidence does not support a structural constraint.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04 structure -->
+<section class="sec" id="structure">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-no">04 · MARKET STRUCTURE</div><h2 class="sec-title">Competitive positioning and listing structure</h2></div>
+      <div class="right">28 core sample</div>
+    </div>
+
+    <div class="cols">
+      <div class="chart-card reveal">
+        <div class="cap">Competitive positioning</div>
+        <div class="ttl">Segment champions and platforms, nearly even</div>
+        <div class="bars">
+          <div class="bar-row"><div class="bar-label">Segment champions</div><div class="bar-track"><div class="bar-fill teal" style="width:100%"></div></div><div class="bar-val">15 <small>53.6%</small></div></div>
+          <div class="bar-row"><div class="bar-label">Platforms</div><div class="bar-track"><div class="bar-fill ice" style="width:87%"></div></div><div class="bar-val">13 <small>46.4%</small></div></div>
+        </div>
+        <p style="margin-top:14px;font-size:12px;color:var(--muted);line-height:1.7">Platform cut-off: the largest single HVC segment contributes less than 2/3 of total revenue; DaBo (67.05%) and Sanyou (67.14%) sit on the line, a sensitive zone.</p>
+      </div>
+      <div class="chart-card reveal d1">
+        <div class="cap">Listing board</div>
+        <div class="ttl">Registration-based boards lead; STAR Market above half</div>
+        <div class="bars">
+          <div class="bar-row"><div class="bar-label">STAR Market</div><div class="bar-track"><div class="bar-fill teal" style="width:100%"></div></div><div class="bar-val">12 <small>42.9%</small></div></div>
+          <div class="bar-row"><div class="bar-label">ChiNext</div><div class="bar-track"><div class="bar-fill teal" style="width:67%"></div></div><div class="bar-val">8 <small>28.6%</small></div></div>
+          <div class="bar-row"><div class="bar-label">HK-listed</div><div class="bar-track"><div class="bar-fill violet" style="width:50%"></div></div><div class="bar-val">6 <small>21.4%</small></div></div>
+          <div class="bar-row"><div class="bar-label">Main board</div><div class="bar-track"><div class="bar-fill muted" style="width:17%"></div></div><div class="bar-val">2 <small>7.1%</small></div></div>
+        </div>
+        <p style="margin-top:14px;font-size:12px;color:var(--muted);line-height:1.7">STAR + ChiNext total 71.4%, matching the &ldquo;high R&amp;D, long profitability cycle&rdquo; profile of medical-device hard tech.</p>
+      </div>
+    </div>
+
+    <div class="cols" style="margin-top:20px">
+      <div class="chart-card reveal">
+        <div class="cap">Market-cap tiers</div>
+        <div class="ttl">Mid + small split, no RMB 100bn leader</div>
+        <div class="bars">
+          <div class="bar-row"><div class="bar-label">Mid-cap</div><div class="bar-track"><div class="bar-fill amber" style="width:100%"></div></div><div class="bar-val">14 <small>50%</small></div></div>
+          <div class="bar-row"><div class="bar-label">Small-cap</div><div class="bar-track"><div class="bar-fill muted" style="width:100%"></div></div><div class="bar-val">14 <small>50%</small></div></div>
+          <div class="bar-row"><div class="bar-label">Large-cap</div><div class="bar-track"><div class="bar-fill ice" style="width:2%"></div></div><div class="bar-val">0</div></div>
+        </div>
+        <p style="margin-top:14px;font-size:12px;color:var(--muted);line-height:1.7">HVC segment ceilings are limited; even the 13 platforms include no RMB 100bn entity.</p>
+      </div>
+      <div class="chart-card reveal d1">
+        <div class="cap">Product-line coverage</div>
+        <div class="ttl">Long-tail dispersion, at most 4 firms per line</div>
+        <div class="bars">
+          <div class="bar-row"><div class="bar-label">Coronary stents</div><div class="bar-track"><div class="bar-fill coral" style="width:100%"></div></div><div class="bar-val">4</div></div>
+          <div class="bar-row"><div class="bar-label">Spine fixation</div><div class="bar-track"><div class="bar-fill coral" style="width:100%"></div></div><div class="bar-val">4</div></div>
+          <div class="bar-row"><div class="bar-label">Blood purification</div><div class="bar-track"><div class="bar-fill coral" style="width:100%"></div></div><div class="bar-val">4</div></div>
+          <div class="bar-row"><div class="bar-label">Neuro coils</div><div class="bar-track"><div class="bar-fill amber" style="width:75%"></div></div><div class="bar-val">3</div></div>
+          <div class="bar-row"><div class="bar-label">Ophthalmic IOL</div><div class="bar-track"><div class="bar-fill amber" style="width:75%"></div></div><div class="bar-val">3</div></div>
+        </div>
+        <p style="margin-top:14px;font-size:12px;color:var(--muted);line-height:1.7">28 firms cover 13 product lines &mdash; a &ldquo;small lanes, many players&rdquo; pattern with no single line over-concentrated.</p>
+      </div>
+    </div>
+
+    <div class="chart-card reveal" style="margin-top:20px">
+      <div class="cap">Geography</div>
+      <div class="ttl">Clustered in Beijing, Shanghai, Guangdong and Shandong &mdash; aligned with top hospitals and device clusters</div>
+      <div class="bars">
+        <div class="bar-row"><div class="bar-label">Shanghai</div><div class="bar-track"><div class="bar-fill teal" style="width:100%"></div></div><div class="bar-val">6</div></div>
+        <div class="bar-row"><div class="bar-label">Beijing</div><div class="bar-track"><div class="bar-fill teal" style="width:67%"></div></div><div class="bar-val">4</div></div>
+        <div class="bar-row"><div class="bar-label">Guangdong</div><div class="bar-track"><div class="bar-fill teal" style="width:67%"></div></div><div class="bar-val">4</div></div>
+        <div class="bar-row"><div class="bar-label">Shandong</div><div class="bar-track"><div class="bar-fill ice" style="width:50%"></div></div><div class="bar-val">3</div></div>
+        <div class="bar-row"><div class="bar-label">Other provinces</div><div class="bar-track"><div class="bar-fill muted" style="width:83%"></div></div><div class="bar-val">11</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05 decisions -->
+<section class="sec alt" id="decisions">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-no">05 · WHAT IT MEANS</div><h2 class="sec-title">Five implications: from &ldquo;find the chokepoint&rdquo; to &ldquo;read the stage&rdquo;</h2></div>
+      <div class="right">Differentiated by constraint type</div>
+    </div>
+    <div class="decision-list reveal">
+      <div class="decision-item">
+        <div class="idx">01</div>
+        <div><h4>EP, neuro-intervention, peripheral: watch registration and clinical ramp</h4><p>Three real constraints, all with local share below 30%. The focus is not today&rsquo;s share but whether registrations clear and clinical ramp materializes &mdash; substitution is a long cycle.</p></div>
+      </div>
+      <div class="decision-item">
+        <div class="idx">02</div>
+        <div><h4>Ophthalmology, dental: watch high-end products, not headline share</h4><p>IOL overall is 23%, implants below 10%, but the real constraint is high-end products (multifocal/EDOF, premium implants). Watch the breakthrough timing of high-end SKUs, not the overall localization rate.</p></div>
+      </div>
+      <div class="decision-item">
+        <div class="idx">03</div>
+        <div><h4>Cardiovascular: stents are a red ocean, valves/pacemakers a blue ocean</h4><p>One segment, two logics. Coronary stents are substituted, with competition on cost and share; high-end valves, pacemakers and catheters remain import-dependent, where the opportunity is technical breakthrough.</p></div>
+      </div>
+      <div class="decision-item">
+        <div class="idx">04</div>
+        <div><h4>Orthopedics, blood purification, GI: stop treating them as chokepoints</h4><p>Procurement has driven deep localization: trauma 90%+, joint re-procurement 73.2%, clips 81.3%. Hunting for barriers in already-substituted segments is a misread.</p></div>
+      </div>
+      <div class="decision-item">
+        <div class="idx">05</div>
+        <div><h4>Neurosurgery: few players does not equal a barrier</h4><p>Dural patches are already 90% local &mdash; a counter-example; hemostatic gauze/glue remain early. Whether a constraint exists depends on high-end material localization and registration, not player count.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 06 boundaries -->
+<section class="sec" id="boundary">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-no">06 · BOUNDARIES</div><h2 class="sec-title">Boundaries and limitations, stated honestly</h2></div>
+      <div class="right">Scope boundaries &middot; not dodged</div>
+    </div>
+    <div class="method-grid reveal">
+      <div class="method">
+        <div class="ic">Sample coverage</div>
+        <h4>28 core sample, not the whole market</h4>
+        <p>The core sample uses A-share/HK-listed HVC leaders; unlisted innovators and spin-offs are not covered, so conclusions cannot be generalized.</p>
+      </div>
+      <div class="method">
+        <div class="ic">Evidence level</div>
+        <h4>Identities verified; some classifications are summary-grade</h4>
+        <p>Entity identities were verified one by one; product-line and segment classifications rest on disclosed facts, some at summary level, so classification error is possible.</p>
+      </div>
+      <div class="method">
+        <div class="ic">Statistical nature</div>
+        <h4>A cross-sectional snapshot, no time series</h4>
+        <p>All distributions reflect a cut-off date; no trend extrapolation is made, and procurement rounds will change the landscape.</p>
+      </div>
+      <div class="method">
+        <div class="ic">Procurement disruption</div>
+        <h4>Large policy variable; a static snapshot is not a timing call</h4>
+        <p>HVC is heavily affected by national/local procurement negotiations; market cap and competition shift with each round, so this report is not an investment-timing basis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 07 method -->
+<section class="sec alt" id="method">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-no">07 · METHODOLOGY</div><h2 class="sec-title">Method and data sources</h2></div>
+      <div class="right">Reproducible &middot; verifiable</div>
+    </div>
+    <div class="method-grid reveal">
+      <div class="method"><div class="ic">Sample</div><h4>28 core + 8 supplementary</h4><p>Core firms carry full dimensional data; supplementary firms are in the candidate universe only and do not enter segment distributions.</p></div>
+      <div class="method"><div class="ic">Framework</div><h4>Supply structure → structural constraint → actual substitution constraint</h4><p>Step by step: first the entity/share structure, then independent barriers, then whether a real substitution constraint exists.</p></div>
+      <div class="method"><div class="ic">Segment scope</div><h4>Classified into a single segment by main business</h4><p>Platform firms are classified by their largest single HVC segment; cross-segment businesses are assigned to the main segment, which may understate them.</p></div>
+      <div class="method"><div class="ic">Data sources</div><h4>Listed-company reports + public industry material</h4><p>Industry share and localization figures are public-report estimates; entity information comes from periodic reports and public disclosures.</p></div>
+    </div>
+    <div class="chart-card reveal" style="margin-top:36px">
+      <div class="cap">Scope discipline &middot; three &ldquo;does not equal&rdquo;</div>
+      <div class="ttl">These three run through the report and underpin its credibility</div>
+      <div class="limits">
+        <div class="limit"><div class="idx">01</div><p><b>Few players &ne; a barrier.</b> Neurosurgery has few players, but dural patches are already 90% local &mdash; count is not constraint.</p></div>
+        <div class="limit"><div class="idx">02</div><p><b>Overall localization &ne; high-end substitution.</b> Ophthalmology overall is 23% and cardiovascular 50&ndash;60%, yet high-end SKUs may still be fully imported.</p></div>
+        <div class="limit"><div class="idx">03</div><p><b>High concentration &ne; chokepoint.</b> In some segments concentration is a procurement and scale-economics outcome, not &ldquo;newcomers cannot enter.&rdquo;</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand-line">
+      <div class="b"><span class="dot"></span>High-Value Consumables &middot; The Divided Localization Map</div>
+      <div class="stamp">HVC &middot; 2026 &middot; Frozen conclusions</div>
+    </div>
+    <p class="fine">This report is compiled from public information and listed-company periodic reports for industry-structure research and decision support, and does not constitute investment advice. Local-share and import-dependence figures are public-report estimates, not precise statistics; &ldquo;structural constraint&rdquo; and &ldquo;actual substitution constraint&rdquo; are independent judgments from supply structure, barriers and external dependence, not external narrative labels. Sources: company 2025 annual / 2026 interim reports, public industry research, and procurement announcements.</p>
+  </div>
+</footer>
+
+<script>
+  const progress = document.getElementById('progress');
+  function onScroll(){
+    const h = document.documentElement;
+    const sc = h.scrollTop / (h.scrollHeight - h.clientHeight);
+    progress.style.width = (sc * 100) + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
